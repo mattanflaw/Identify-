@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Identity Portal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#080810;color:#eee;
+  font-family:Arial,sans-serif;
+  min-height:100vh;display:flex;
+  justify-content:center;align-items:center;
+  padding:20px;
+}
+.container{
+  width:100%;max-width:460px;
+  background:#11111d;border:1px solid #28243c;
+  border-radius:20px;padding:30px;
+  box-shadow:0 15px 60px #0008;
+}
+.logo{text-align:center;margin-bottom:30px}
+.logo h1{font-size:25px;letter-spacing:3px}
+.logo span{color:#9674ff}
+.logo p{color:#777;font-size:12px;margin-top:9px}
+.tabs{display:flex;gap:10px;margin-bottom:28px}
+.tabs button{
+  flex:1;padding:12px;border-radius:9px;
+  border:1px solid #302b45;background:#191825;
+  color:#aaa;cursor:pointer;
+}
+.tabs button.active{background:#7956dc;color:white}
+.progress{display:flex;gap:7px;margin-bottom:25px}
+.progress div{height:4px;flex:1;background:#292538;border-radius:5px}
+.progress div.active{background:#9674ff}
+h2{font-size:21px;margin-bottom:9px}
+.subtitle{color:#858396;font-size:13px;margin-bottom:25px}
+label{display:block;color:#aaa;font-size:12px;margin-bottom:9px}
+input{
+  width:100%;padding:15px;margin-bottom:22px;
+  background:#090912;border:1px solid #302b45;
+  border-radius:9px;color:white;outline:none;
+}
+input:focus{border-color:#9674ff}
+.main-btn{
+  width:100%;padding:15px;border:0;
+  border-radius:9px;background:#7956dc;
+  color:white;font-weight:bold;cursor:pointer;
+}
+.main-btn:hover{background:#906eff}
+.secondary{
+  background:transparent;color:#aaa;
+  border:1px solid #39334e;margin-top:10px;
+}
+.step{display:none}
+.step.active{display:block}
+.counter{text-align:right;color:#777;font-size:11px;margin-bottom:12px}
+.notice{font-size:12px;color:#777;text-align:center;margin-top:20px}
+.hidden{display:none!important}
+.record{
+  background:#191825;border:1px solid #302b45;
+  padding:15px;border-radius:10px;margin-top:12px;
+}
+.record strong{display:block;margin-bottom:7px}
+.record small{color:#999;line-height:1.8}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top button{background:none;border:1px solid #493e68;color:#bbb;padding:8px;border-radius:7px}
+.stats{background:#1b1830;padding:18px;border-radius:10px;margin:20px 0}
+.stats strong{font-size:30px;color:#aa91ff}
+#message{font-size:12px;color:#ff8585;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="logo">
+  <h1>IDENTITY<span>.</span></h1>
+  <p>PERSONAL REGISTRATION PORTAL</p>
+</div>
+
+<div class="tabs">
+  <button id="registerTab" class="active" onclick="showPage('register')">Inscription</button>
+  <button id="adminTab" onclick="showPage('login')">Administration</button>
+</div>
+
+<!-- INSCRIPTION -->
+<div id="register">
+
+  <div class="progress">
+    <div id="p1" class="active"></div>
+    <div id="p2"></div>
+    <div id="p3"></div>
+  </div>
+
+  <form id="registrationForm">
+
+    <div class="step active" id="step1">
+      <div class="counter">ÉTAPE 01 / 03</div>
+      <h2>Qui êtes-vous ?</h2>
+      <p class="subtitle">Commençons par faire connaissance.</p>
+
+      <label>Nom complet</label>
+      <input id="name" placeholder="Votre nom complet" required>
+
+      <button type="button" class="main-btn" onclick="nextStep(1)">Continuer →</button>
+    </div>
+
+    <div class="step" id="step2">
+      <div class="counter">ÉTAPE 02 / 03</div>
+      <h2>Vos coordonnées</h2>
+      <p class="subtitle">Comment pouvons-nous vous contacter ?</p>
+
+      <label>Adresse e-mail</label>
+      <input id="email" type="email" placeholder="exemple@email.com" required>
+
+      <button type="button" class="main-btn" onclick="nextStep(2)">Continuer →</button>
+      <button type="button" class="main-btn secondary" onclick="previousStep(2)">← Retour</button>
+    </div>
+
+    <div class="step" id="step3">
+      <div class="counter">ÉTAPE 03 / 03</div>
+      <h2>Dernière information</h2>
+      <p class="subtitle">Indiquez votre numéro de téléphone.</p>
+
+      <label>Numéro de téléphone</label>
+      <input id="phone" type="tel" placeholder="+212 6XXXXXXXX" required>
+
+      <button type="submit" class="main-btn">Confirmer mon inscription</button>
+      <button type="button" class="main-btn secondary" onclick="previousStep(3)">← Retour</button>
+    </div>
+
+  </form>
+
+  <p class="notice">Vos informations sont enregistrées dans ce navigateur.</p>
+</div>
+
+<!-- CONNEXION ADMIN -->
+<div id="login" class="hidden">
+  <h2>Accès administrateur</h2>
+  <p class="subtitle">Connectez-vous pour consulter les inscriptions.</p>
+
+  <label>Mot de passe administrateur</label>
+  <input type="password" id="adminPassword" placeholder="Mot de passe">
+
+  <p id="message"></p>
+  <button class="main-btn" onclick="adminLogin()">Accéder au tableau de bord</button>
+</div>
+
+<!-- DASHBOARD ADMIN -->
+<div id="dashboard" class="hidden">
+
+  <div class="top">
+    <div>
+      <h2>Dashboard</h2>
+      <p class="subtitle" style="margin:5px 0">Gestion des inscriptions</p>
+    </div>
+    <button onclick="logout()">Déconnexion</button>
+  </div>
+
+  <div class="stats">
+    <p style="color:#aaa;font-size:12px">TOTAL DES INSCRITS</p>
+    <strong id="total">0</strong>
+  </div>
+
+  <button class="main-btn" onclick="exportCSV()">↓ Exporter les données CSV</button>
+
+  <div id="peopleList"></div>
+</div>
+
+</div>
+
+<script>
+let currentStep = 1;
+
+// Démonstration uniquement : à modifier.
+const ADMIN_PASSWORD = "admin123";
+
+function showPage(page){
+  document.getElementById("register").classList.add("hidden");
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+
+  document.getElementById("registerTab").classList.remove("active");
+  document.getElementById("adminTab").classList.remove("active");
+
+  if(page==="register"){
+    document.getElementById("register").classList.remove("hidden");
+    document.getElementById("registerTab").classList.add("active");
+  }else if(page==="login"){
+    document.getElementById("login").classList.remove("hidden");
+    document.getElementById("adminTab").classList.add("active");
+  }
+}
+
+function displayStep(){
+  document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));
+  document.getElementById("step"+currentStep).classList.add("active");
+
+  for(let i=1;i<=3;i++){
+    document.getElementById("p"+i).classList.toggle("active",i<=currentStep);
+  }
+}
+
+function nextStep(step){
+  const field=document.querySelector("#step"+step+" input");
+  if(!field.reportValidity()) return;
+  currentStep++;
+  displayStep();
+}
+
+function previousStep(){
+  currentStep--;
+  displayStep();
+}
+
+document.getElementById("registrationForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const person={
+    name:document.getElementById("name").value.trim(),
+    email:document.getElementById("email").value.trim(),
+    phone:document.getElementById("phone").value.trim(),
+    date:new Date().toLocaleString("fr-FR")
+  };
+
+  let people=JSON.parse(localStorage.getItem("identity_people")||"[]");
+
+  if(people.some(p=>p.email.toLowerCase()===person.email.toLowerCase())){
+    alert("Cette adresse e-mail est déjà enregistrée.");
+    return;
+  }
+
+  people.push(person);
+  localStorage.setItem("identity_people",JSON.stringify(people));
+
+  alert("Inscription enregistrée avec succès.");
+
+  this.reset();
+  currentStep=1;
+  displayStep();
+});
+
+function adminLogin(){
+  const password=document.getElementById("adminPassword").value;
+
+  if(password===ADMIN_PASSWORD){
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    document.getElementById("adminPassword").value="";
+    loadPeople();
+  }else{
+    document.getElementById("message").textContent="Mot de passe incorrect.";
+  }
+}
+
+function loadPeople(){
+  const people=JSON.parse(localStorage.getItem("identity_people")||"[]");
+
+  document.getElementById("total").textContent=people.length;
+
+  const list=document.getElementById("peopleList");
+  list.innerHTML="";
+
+  if(people.length===0){
+    list.innerHTML='<p class="subtitle" style="margin-top:25px">Aucune inscription pour le moment.</p>';
+    return;
+  }
+
+  people.slice().reverse().forEach((person,index)=>{
+    const div=document.createElement("div");
+    div.className="record";
+
+    const name=document.createElement("strong");
+    name.textContent=person.name;
+
+    const details=document.createElement("small");
+    details.textContent="E-mail : "+person.email+
+      "\nTéléphone : "+person.phone+
+      "\nInscription : "+person.date;
+    details.style.whiteSpace="pre-line";
+
+    div.append(name,details);
+    list.appendChild(div);
+  });
+}
+
+function exportCSV(){
+  const people=JSON.parse(localStorage.getItem("identity_people")||"[]");
+
+  if(!people.length){
+    alert("Aucune donnée à exporter.");
+    return;
+  }
+
+  const rows=[
+    ["Nom","Email","Téléphone","Date"],
+    ...people.map(p=>[p.name,p.email,p.phone,p.date])
+  ];
+
+  const csv=rows.map(row=>
+    row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(";")
+  ).join("\n");
+
+  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="inscriptions.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function logout(){
+  document.getElementById("dashboard").classList.add("hidden");
+  showPage("login");
+}
+</script>
+</body>
+</html>
